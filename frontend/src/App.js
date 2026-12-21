@@ -1,4 +1,4 @@
-import React, {Component} from 'react';
+import { Component } from 'react';
 
 const serverPort = 3001; 
 const serverURL = `http://localhost:${serverPort}/`;
@@ -66,7 +66,14 @@ class CustomerApp extends Component {
                 <tbody>
                   { this.state.customers.map(customer => 
                     <tr key={customer.id}>
-                      <td><a href="#" onClick={() => this.getCustomer(customer)}>{customer.name}</a></td>
+                      <td>
+  <button
+    type="button"
+    onClick={() => this.getCustomer(customer)}
+  >
+    {customer.name}
+  </button>
+</td>
                       <td>{customer.employees}</td>
                       <td>{customer.size}</td>
                     </tr>  
